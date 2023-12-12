@@ -34,8 +34,8 @@
 	(scroll-bar-mode -1)
 	(custom-set-variables '(global-display-line-numbers-mode t))
 	(set-frame-parameter nil 'alpha 70)
-	;; (set-face-background 'mode-line "#3399ff")
-	;; (set-face-foreground 'mode-line "white")
+	(set-face-background 'mode-line "gray19")
+	(set-face-foreground 'mode-line "white")
 	)
 
 
@@ -60,7 +60,8 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(global-display-line-numbers-mode t)
- '(package-selected-packages '(julia-mode company-go go-mode web-mode mmm-mode company))
+ '(package-selected-packages
+   '(## julia-mode company-go go-mode web-mode mmm-mode company))
  '(warning-suppress-types '(((package reinitialization)))))
 ;; (custom-set-faces
 ;;  ;; custom-set-faces was added by Custom.
@@ -94,7 +95,13 @@
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 ;; Comment/uncomment this line to enable MELPA Stable if desired.  See `package-archive-priorities`
 ;; and `package-pinned-packages`. Most users will not need or want to do this.
-;;(add-to-list 'package-archives '("melpa-stable" . "https://stable.melpa.org/packages/") t)
+;; (add-to-list 'package-archives '("melpa-stable" . "https://stable.melpa.org/packages/") t)
 
 (package-install 'julia-mode)
 (require 'julia-mode)
+
+(setq-default c-basic-offset 4)
+
+(setq display-line-numbers-type 'relative) 
+(global-display-line-numbers-mode)
+
